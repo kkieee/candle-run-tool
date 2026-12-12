@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Candle Run Tool</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23f7dc78'/%3E%3Cpath d='M32 14c6 8 10 13 10 20a10 10 0 0 1-20 0c0-5 3-8 5-11 1 3 2 4 4 5-1-5-1-9 1-14z' fill='%23fffbe8'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A route planner and split timer for candle running in Sky: Children of the Light. Build an ordered list of wax locations across realms, then run it with a stopwatch and record a split at each stop. Slate blue theme with soft light panels and a warm orange accent; similar to a speedrun split timer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#5b7c99;--hd:#ffffff;--panel:rgba(255,255,255,.88);--ink:#1f3347;--mute:#51677d;--line:#c3d3e2;--flame:#f7dc78;--flame-ink:#3b3000;--dusk:#3a6590;--good:#25794a;--bad:#b83a28;--sunk:#e3ebf3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg) fixed;color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+h1{font:600 28px/1.2 Fraunces,Georgia,serif;margin:0;color:var(--hd)}
+h2{font:600 19px/1.3 Fraunces,Georgia,serif;margin:0 0 10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+header .sub{color:var(--hd)}
+.sub{color:var(--mute);margin:2px 0 0;font-size:14px}
+.tabs{display:flex;gap:6px;background:var(--sunk);padding:4px;border-radius:999px}
+.tabs button{border:0;background:transparent;color:var(--mute);font:700 15px Nunito,sans-serif;padding:8px 20px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--flame);color:var(--flame-ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--dusk);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 8px 28px rgba(25,90,160,.18)}
+input,select{font:500 15px Nunito,sans-serif;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:700 14px Nunito,sans-serif;border:1px solid var(--line);background:var(--sunk);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer}
+.btn.go{background:var(--flame);color:var(--flame-ink);border-color:var(--flame)}
+.btn.sm{padding:4px 9px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:default}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:700;padding:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px}
+.chip{border:1px solid var(--line);background:var(--sunk);color:var(--ink);border-radius:999px;padding:5px 12px;font:500 14px Nunito,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--flame)}
+ol.route{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+ol.route li{display:flex;align-items:center;gap:8px;background:var(--sunk);border-radius:12px;padding:8px 10px}
+.n{width:26px;height:26px;border-radius:50%;background:var(--flame);color:var(--flame-ink);display:grid;place-items:center;font:700 13px Nunito;flex:none}
+.nm{flex:1;min-width:0}.nm small{display:block;color:var(--mute);font-size:12px}
+.empty{color:var(--mute);padding:14px 0}
+.clock{font:600 clamp(48px,14vw,88px)/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;text-align:center;margin:6px 0 2px}
+.next{text-align:center;color:var(--mute);margin-bottom:14px}.next b{color:var(--ink)}
+.big{display:block;width:100%;font:700 20px Nunito,sans-serif;padding:18px;border-radius:14px;border:0;background:var(--flame);color:var(--flame-ink);cursor:pointer;margin-bottom:10px}
+.big:disabled{opacity:.4}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:700;font-size:13px}
+tr.cur td{background:var(--flame);color:var(--flame-ink);font-weight:700}
+tr.cur td:first-child{box-shadow:inset 5px 0 0 var(--dusk)}
+tr.cur .sub{color:var(--flame-ink)}
+.fast{color:var(--good)}.slow{color:var(--bad)}
+.hist{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.wrap{overflow-x:auto}
+[hidden]{display:none!important}
+#reset{background:#d6392c;border-color:#d6392c;color:#fff}
+.big.danger{background:#d6392c;color:#fff}
+.tg{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;cursor:pointer}
+.tg input{width:20px;height:20px;margin-top:2px;padding:0;accent-color:var(--dusk)}
+ol.route li{flex-wrap:wrap}
+.gl{flex-basis:100%;display:flex;align-items:center;gap:4px;padding-left:34px;font-size:13px;color:var(--mute)}
+.gm{width:58px;padding:5px 7px;font-size:14px}
+.goal{text-align:center;font-weight:700;margin:-8px 0 12px}
+.goal:empty{display:none}
+.goal.in{color:var(--good)}
+.goal.miss{color:var(--bad)}
+#gbox{margin-bottom:14px}
+.gr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 8px;border-bottom:1px solid var(--line);border-radius:8px}
+.gr.cur{background:var(--flame);color:var(--flame-ink);font-weight:700}
+.gr.cur .sub{color:var(--flame-ink)}
+.gr.cur b.fast,.gr.cur b.slow{color:var(--flame-ink)}
+.gr b{text-align:right;font-size:14px}
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--dusk);text-decoration:underline;cursor:pointer;text-align:left;flex:1}
+#ov{position:fixed;inset:0;background:rgba(10,30,60,.55);display:grid;place-items:center;padding:16px;z-index:20}
+#ovc{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:18px;width:100%;max-width:480px;max-height:85vh;overflow:auto}
+#run .grid{align-items:start}
+#build .grid{align-items:start}
+#build .grid>.panel:first-child{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;max-height:calc(100vh - 24px - env(safe-area-inset-top,0px));max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px));overflow-y:auto}
+@media(max-width:760px){#build .grid>.panel:first-child{max-height:45vh;max-height:45dvh}}
+#run .grid>.panel:first-child{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5}
+@media(max-width:760px){#run .grid>.panel:first-child{padding:12px}#run .grid>.panel:first-child .clock{font-size:clamp(40px,12vw,56px);margin:2px 0}#run .grid>.panel:first-child .big{padding:12px;margin-bottom:8px}#run .grid>.panel:first-child .next{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><h1>Candle run tool</h1><p class="sub">Plan the route, then time every stop.</p></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tb-build" aria-selected="true">Build</button>
+    <button role="tab" id="tb-run" aria-selected="false">Run</button>
+  </div>
+</header>
+
+<section id="build">
+  <div class="grid">
+    <div class="panel">
+      <h2>Locations</h2>
+      <p class="sub" style="margin-bottom:8px">Tap a location to add it to your route.</p>
+      <div id="lib"></div>
+      <div class="row" style="margin-top:12px">
+        <input id="cname" placeholder="Custom location name" aria-label="Custom location name" style="flex:1">
+        <button class="btn" id="cadd">Add to route</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Your route</h2>
+      <label class="tg"><input type="checkbox" id="goalsToggle"><span><b>Time goals</b> <small class="sub">Give each stop a clock window, like xx:35 to xx:45</small></span></label>
+      <div class="row">
+        <input id="rname" placeholder="Route name" aria-label="Route name" style="flex:1">
+        <button class="btn go" id="save">Save route</button>
+      </div>
+      <ol class="route" id="route"></ol>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="addtp">Add teleport home</button><button class="btn" id="clear">Clear route</button>
+        <button class="btn go" id="torun">Start timing</button>
+      </div>
+      <details style="margin-top:14px" open>
+        <summary>Saved routes</summary>
+        <div id="saved"></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="run" hidden>
+  <div class="grid">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h2 id="rtitle" style="margin:0">Run</h2><button class="btn sm" id="swap">Edit route</button></div>
+      <div class="clock" id="clock" aria-live="off">0:00.00</div>
+      <div class="next" id="next"></div>
+      <div class="goal" id="goal"></div>
+      <button class="big" id="mark">Start</button>
+      <div class="row"><button class="btn" id="undo" disabled>Undo last split</button><button class="btn" id="reset">Reset</button></div>
+      <p class="sub" style="text-align:center;margin:8px 0 0;font-size:13px">Tip: press Space to mark the next stop</p>
+    </div>
+    <div class="panel">
+      <div id="gbox" hidden></div>
+      <h2>Splits</h2>
+      <div class="wrap"><table><thead><tr><th>Stop</th><th>Split</th><th>Total</th><th>vs best</th><th id="gth" hidden>Goal</th></tr></thead><tbody id="splits"></tbody></table></div>
+      <details style="margin-top:14px" open><summary>Past runs of this route</summary><div id="hist"></div></details>
+    </div>
+  </div>
+</section>
+<div class="row" style="justify-content:center;margin-top:28px"><button class="btn" id="bkSave">Save data to file</button><button class="btn" id="bkLoad">Import data</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+<p id="bkMsg" class="sub" style="text-align:center;color:var(--hd);margin:8px 0 0" aria-live="polite"></p>
+<footer style="text-align:center;margin-top:12px;font-size:14px;color:var(--hd)">Made by beng &middot; Discord @kkiee</footer>
+</main>
+<div id="ov" hidden><div id="ovc" role="dialog" aria-modal="true" aria-labelledby="ovt"></div></div>
+
+<script>
+const REALMS={
+ "Home & special areas":["Home","Cinnamoroll cafe (Bun)","Aviary Village","Alice door","Carnival","Wind paths"],
+ "Trials":["Air Trial","Fire Trial","Water Trial","Earth Trial","Cave of Prophecies"],
+ "Isle of Dawn":["Main area","Temple","Floating island"],
+ "Daylight Prairie":["Social area","Butterfly fields","Bird's nest","Prairie cave","Prairie village","Prairie heights (8-player door)","Temple","Prairie peaks","Sanctuary islands","Geyser","Turtle"],
+ "Hidden Forest":["Social area","Forest courtyard","Treehouse","Forest brook","Elevated clearing","Grandma","Forest cavern","Boneyard","Temple","Sacred pond"],
+ "Valley of Triumph":["Social area","Village of dreams","Harmony hall (music sheet)","Hermit valley","Yeti race","Village theatre","Frozen lake","Lower valley track (slide race)","Citadel","Upper valley track (flying race)","Temple","Temple maze"],
+ "Golden Wasteland":["Social area","Treasure reef","Outer bailey","Forgotten ark","Pearl village","Graveyard","Crab fields","Battlefield","Temple"],
+ "Vault of Knowledge":["The office","Vault archive","Starlight desert","Repository of refuge","1st floor","4-player door (1st floor)","2nd floor","4-player door (2nd floor)","3rd floor","4th floor","5th floor","Summit"]
+};
+const K="skyCandleRun.v1";
+let S={route:[],name:"",saved:{},hist:{}};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=ms=>{const t=Math.max(0,ms),m=Math.floor(t/60000),s=Math.floor(t%60000/1000),c=Math.floor(t%1000/10);return m+":"+String(s).padStart(2,"0")+"."+String(c).padStart(2,"0")};
+const sfmt=ms=>(ms<0?"−":"+")+fmt(Math.abs(ms));
+
+// ---------- Build ----------
+function renderLib(){
+ $("lib").innerHTML=Object.entries(REALMS).map(([r,l],i)=>`<details ${i<3?"open":""}><summary>${esc(r)}</summary><div class="chips">${l.map(n=>`<button class="chip" data-r="${esc(r)}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div></details>`).join("");
+}
+function renderRoute(){
+ const el=$("route");
+ el.innerHTML=S.route.length?S.route.map((s,i)=>`<li><span class="n"${s.tp?' style="background:var(--dusk);color:#fff"':""}>${s.tp?"⌂":S.route.slice(0,i).filter(x=>!x.tp).length+1}</span><span class="nm">${esc(s.name)}${s.realm?`<small>${esc(s.realm)}</small>`:""}</span><button class="btn sm" data-a="up" data-i="${i}" ${i==0?"disabled":""} aria-label="Move up">↑</button><button class="btn sm" data-a="dn" data-i="${i}" ${i==S.route.length-1?"disabled":""} aria-label="Move down">↓</button><button class="btn sm" data-a="rm" data-i="${i}" aria-label="Remove">✕</button>${S.goalsOn&&!s.tp?`<span class="gl">Goal xx:<input class="gm" type="number" min="0" max="59" inputmode="numeric" data-i="${i}" data-f="from" value="${s.from??""}" placeholder="35" aria-label="Goal start minute"> to xx:<input class="gm" type="number" min="0" max="59" inputmode="numeric" data-i="${i}" data-f="to" value="${s.to??""}" placeholder="45" aria-label="Goal end minute"></span>`:""}</li>`).join(""):`<li class="empty" style="background:none">No stops yet. Pick a location to begin your route.</li>`;
+ $("rname").value=S.name||"";
+ $("goalsToggle").checked=!!S.goalsOn;
+ $("torun").disabled=!S.route.some(s=>!s.tp);
+ const names=Object.keys(S.saved);
+ $("saved").innerHTML=names.length?names.map(n=>`<div class="row" style="padding:4px 0"><span style="flex:1">${esc(n)} <small class="sub">(${S.saved[n].length} stops)</small></span><button class="btn sm" data-a="load" data-n="${esc(n)}">Load</button><button class="btn sm" data-a="del" data-n="${esc(n)}">Delete</button></div>`).join(""):`<p class="sub">Nothing saved yet.</p>`;
+}
+$("lib").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.route.push({name:b.dataset.n,realm:b.dataset.r});save();renderRoute()};
+$("cadd").onclick=()=>{const v=$("cname").value.trim();if(!v)return;S.route.push({name:v,realm:"Custom"});$("cname").value="";save();renderRoute()};
+$("cname").onkeydown=e=>{if(e.key==="Enter")$("cadd").click()};
+$("route").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,a=b.dataset.a,r=S.route;
+ if(a=="up")[r[i-1],r[i]]=[r[i],r[i-1]];else if(a=="dn")[r[i+1],r[i]]=[r[i],r[i+1]];else if(a=="rm")r.splice(i,1);
+ save();renderRoute()};
+$("rname").oninput=e=>{S.name=e.target.value;save()};
+$("goalsToggle").onchange=e=>{S.goalsOn=e.target.checked;save();renderRoute()};
+$("route").oninput=e=>{const t=e.target;if(!t.classList.contains("gm"))return;const i=+t.dataset.i,v=t.value.trim();if(!S.route[i])return;if(v==="")delete S.route[i][t.dataset.f];else S.route[i][t.dataset.f]=Math.max(0,Math.min(59,Math.floor(+v)));save()};
+$("clear").onclick=()=>{S.route=[];save();renderRoute()};
+$("addtp").onclick=()=>{S.route.push({name:"Teleport home",tp:true,realm:""});save();renderRoute()};
+$("save").onclick=()=>{const n=($("rname").value.trim())||"Untitled route";if(!S.route.length)return;S.name=n;S.saved[n]=JSON.parse(JSON.stringify(S.route));save();renderRoute()};
+$("saved").onclick=e=>{const b=e.target.closest("button");if(!b)return;const n=b.dataset.n;
+ if(b.dataset.a=="load"){S.route=JSON.parse(JSON.stringify(S.saved[n]));S.name=n}else{delete S.saved[n]}
+ save();renderRoute()};
+
+// ---------- Run ----------
+let t0=0,raf=0,running=false,splits=[],done=false,frozen=0,confirming=false,lastSaved=null,goals=[],clks=[];
+const key=()=>(S.name||"Untitled route")+"|"+S.route.map(s=>s.name).join(">");
+const bestRun=()=>{const h=S.hist[key()]||[];return h.length?h.reduce((a,b)=>b.total<a.total?b:a):null};
+const p2=n=>String(n).padStart(2,"0");
+const mmss=s=>Math.floor(s/60)+":"+p2(Math.floor(s%60));
+const hasGoal=s=>S.goalsOn&&!s.tp&&s.from!=null&&s.to!=null;
+const win=(f,t)=>"xx:"+p2(f)+"–xx:"+p2(t);
+const gcell=(k,c)=>k==="in"?`<span class="fast">✓ ${c}</span>`:k?`<span class="slow">${k} ${c}</span>`:"–";
+function gState(s,d){const sec=d.getMinutes()*60+d.getSeconds(),st=s.from*60;let len=((s.to-s.from+60)%60)*60;if(!len)len=60;const rel=(sec-st+3600)%3600;if(rel<len)return{k:"in",left:len-rel};const until=3600-rel,since=rel-len;return{k:until<=since?"early":"late",until,since}}
+function updGoal(){const g=$("goal"),nx=S.route[splits.length];
+ if(!running||!nx||!hasGoal(nx)){if(g.textContent)g.textContent="";g.className="goal";return}
+ const st=gState(nx,new Date()),w=win(nx.from,nx.to);let t,c="";
+ if(st.k==="in"){t=`Goal ${w} · open now, ${mmss(st.left)} left`;c=" in"}
+ else if(st.k==="late"){t=`Goal ${w} · missed, closed ${mmss(st.since)} ago`;c=" miss"}
+ else t=`Goal ${w} · opens in ${mmss(st.until)}`;
+ if(g.textContent!==t)g.textContent=t;g.className="goal"+c}
+let lastG="";
+function renderGoals(){const box=$("gbox"),L=[];S.route.forEach((s,i)=>{if(hasGoal(s))L.push([s,i])});
+ if(!S.goalsOn){if(!box.hidden){box.hidden=true;box.innerHTML="";lastG=""}return}
+ if(!L.length){const h=`<h2>Time goals</h2><p class="sub" style="margin:0">No goal windows set yet. Tap Edit route, then type a start and end minute under any stop.</p>`;if(h!==lastG){box.innerHTML=h;lastG=h}box.hidden=false;return}
+ const d=new Date();
+ const rows=L.map(([s,i])=>{let st,c="";const k=goals[i];
+  if(k){st=k==="in"?`✓ hit at xx:${clks[i]}`:`${k}, reached xx:${clks[i]}`;c=k==="in"?"fast":"slow"}
+  else{const g=gState(s,d);if(g.k==="in"){st=`open now · ${mmss(g.left)} left`;c="fast"}else if(g.k==="late"){st=`missed · closed ${mmss(g.since)} ago`;c="slow"}else st=`opens in ${mmss(g.until)}`}
+  return `<div class="gr${running&&i===splits.length?" cur":""}"><span>${esc(s.name)}<small class="sub" style="display:block">${win(s.from,s.to)}</small></span><b class="${c}">${st}</b></div>`}).join("");
+ const html=`<h2>Time goals</h2>${rows}`;
+ if(html!==lastG){box.innerHTML=html;lastG=html}box.hidden=false}
+function skipTp(){while(splits.length<S.route.length&&S.route[splits.length].tp)splits.push(null)}
+function askReset(){$("ovc").innerHTML=`<h2 id="ovt">Reset this run?</h2><p>${done?"Your finished run is already saved in past runs. Resetting only clears the screen so you can start again.":"This stops the timer and clears your splits. A run that isn't finished isn't saved."}</p><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="rsno">Go back</button><button class="btn" id="rsok" style="background:#d6392c;border-color:#d6392c;color:#fff">Confirm reset</button></div>`;$("ov").hidden=false;$("rsno").focus()}
+function lastReal(){for(let i=splits.length-1;i>=0;i--)if(splits[i]!=null)return splits[i];return 0}
+function tick(){$("clock").textContent=fmt(performance.now()-t0);updGoal();raf=requestAnimationFrame(tick)}
+function renderRun(){
+ $("rtitle").textContent=S.name||"Untitled route";
+ $("gth").hidden=!S.goalsOn;
+ const b=bestRun(),R=S.route;
+ let cnt=0,last=0;
+ $("splits").innerHTML=R.map((s,i)=>{
+  if(s.tp)return `<tr><td colspan="5" style="color:var(--mute)">⌂ Teleport home</td></tr>`;
+  cnt++;const tot=splits[i],prev=last,has=tot!=null;if(has)last=tot;
+  let vs="";if(has&&b&&b.splits[i]!=null){const d=tot-b.splits[i];vs=`<span class="${d<=0?"fast":"slow"}">${sfmt(d)}</span>`}
+  return `<tr class="${running&&i==splits.length?"cur":""}"><td>${running&&i==splits.length?"▶ ":""}${cnt}. ${esc(s.name)}${hasGoal(s)?`<small class="sub" style="display:block">${win(s.from,s.to)}</small>`:""}</td><td>${has?fmt(tot-prev):"–"}</td><td>${has?fmt(tot):"–"}</td><td>${vs||"–"}</td>${S.goalsOn?`<td>${gcell(goals[i],clks[i])}</td>`:""}</tr>`}).join("");
+ const nx=R[splits.length];
+ $("next").innerHTML=done?`Finished in <b>${fmt(frozen)}</b>`:running?(nx?`${R[splits.length-1]&&R[splits.length-1].tp?"Teleport home, then go to":"Next stop:"} <b>${esc(nx.name)}</b>`:""):`${R.filter(s=>!s.tp).length} stops${b?` · best ${fmt(b.total)}`:""}`;
+ $("mark").textContent=done?"Reset run":running?`Reached ${nx?nx.name:""}`:"Start";
+ $("mark").classList.toggle("danger",done);
+ $("mark").disabled=!R.some(s=>!s.tp);
+ $("undo").disabled=(!running&&!done)||!splits.some(x=>x!=null);
+ updGoal();renderGoals();
+ const h=S.hist[key()]||[];
+ $("hist").innerHTML=h.length?`<div style="max-height:260px;overflow-y:auto">${h.map((x,j)=>({x,j})).reverse().map(({x,j})=>`<div class="hist"><button class="lnk" data-v="${j}">${esc(x.date)}</button><b class="${b&&x.total===b.total?"fast":""}">${fmt(x.total)}</b><button class="btn sm" data-j="${j}" aria-label="Delete this run">✕</button></div>`).join("")}</div>`:`<p class="sub">Finish a run and it will show up here.</p>`;
+}
+function reset(){cancelAnimationFrame(raf);running=false;done=false;confirming=false;splits=[];goals=[];clks=[];frozen=0;$("clock").textContent="0:00.00";renderRun()}
+$("mark").onclick=()=>{
+ if(done){askReset();return}
+ if(!running){running=true;t0=performance.now();splits=[];goals=[];clks=[];skipTp();raf=requestAnimationFrame(tick);renderRun();return}
+ {const ix=splits.length,d=new Date();clks[ix]=p2(d.getMinutes())+":"+p2(d.getSeconds());if(hasGoal(S.route[ix]))goals[ix]=gState(S.route[ix],d).k}
+ splits.push(performance.now()-t0);skipTp();
+ if(splits.length>=S.route.length){
+  cancelAnimationFrame(raf);running=false;done=true;frozen=lastReal();$("clock").textContent=fmt(frozen);
+  const k=key();lastSaved={date:new Date().toLocaleString([], {dateStyle:"medium",timeStyle:"short"}),total:frozen,splits:splits.slice(),goals:goals.slice(),clks:clks.slice(),wins:S.route.map(s=>hasGoal(s)?[s.from,s.to]:null)};(S.hist[k]=S.hist[k]||[]).push(lastSaved);
+  if(S.hist[k].length>50)S.hist[k].shift();save();
+ }
+ renderRun();
+};
+$("undo").onclick=()=>{
+ if(done){const k=key(),h=S.hist[k];if(h&&lastSaved){const i=h.indexOf(lastSaved);if(i>=0)h.splice(i,1);if(!h.length)delete S.hist[k];save()}lastSaved=null;done=false;running=true;frozen=0;raf=requestAnimationFrame(tick)}
+ while(splits.length&&splits[splits.length-1]==null)splits.pop();splits.pop();goals[splits.length]=null;clks[splits.length]=null;renderRun()};
+$("reset").onclick=()=>{if(done||running)askReset();else reset()};
+function showRun(j){
+ const R=S.route,h=S.hist[key()],x=h&&h[j];if(!x)return;
+ const b=bestRun(),hg=!!(x.goals&&x.goals.some(Boolean));let cnt=0,last=0;
+ const rows=R.map((s,i)=>{
+  if(s.tp)return `<tr><td colspan="3" style="color:var(--mute)">\u2302 Teleport home</td></tr>`;
+  cnt++;const t=x.splits[i],has=t!=null,p=last;if(has)last=t;
+  return `<tr><td>${cnt}. ${esc(s.name)}</td><td>${has?fmt(t-p):"–"}</td><td>${has?fmt(t):"–"}</td>${hg?`<td>${x.goals[i]?gcell(x.goals[i],x.clks[i])+`<small class="sub" style="display:block">${win(x.wins[i][0],x.wins[i][1])}</small>`:"–"}</td>`:""}</tr>`}).join("");
+ $("ovc").innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2 id="ovt" style="margin:0">${esc(S.name||"Untitled route")}</h2><p class="sub" style="margin:2px 0 0">${esc(x.date)}</p></div><button class="btn sm" id="ovx" aria-label="Close">\u2715</button></div><p style="font:600 34px/1.2 Fraunces,Georgia,serif;margin:10px 0">${fmt(x.total)}${b&&b.total===x.total?' <span class="fast" style="font-size:15px;font-family:Nunito">best run</span>':""}</p><div class="wrap"><table><thead><tr><th>Stop</th><th>Split</th><th>Time reached</th>${hg?"<th>Goal</th>":""}</tr></thead><tbody>${rows}</tbody></table></div>`;
+ $("ov").hidden=false;$("ovx").focus();
+}
+function closeRun(){$("ov").hidden=true}
+$("ov").onclick=e=>{if(e.target.closest("#rsok")){closeRun();reset();return}if(e.target===$("ov")||e.target.closest("#ovx")||e.target.closest("#rsno"))closeRun()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeRun()});
+$("hist").onclick=e=>{const bt=e.target.closest("button");if(!bt)return;const k=key(),h=S.hist[k];if(!h)return;if(bt.dataset.v!=null){showRun(+bt.dataset.v);return}h.splice(+bt.dataset.j,1);if(!h.length)delete S.hist[k];save();renderRun()};
+
+// ---------- Tabs ----------
+function tab(w){
+ const run=w==="run";
+ $("build").hidden=run;$("run").hidden=!run;
+ $("tb-build").setAttribute("aria-selected",!run);$("tb-run").setAttribute("aria-selected",run);
+ if(run){reset()}else{cancelAnimationFrame(raf);running=false;renderRoute()}
+}
+$("tb-build").onclick=()=>tab("build");
+$("tb-run").onclick=()=>{if(S.route.length)tab("run")};
+$("torun").onclick=()=>tab("run");
+$("swap").onclick=()=>tab("build");
+const bkMsg=t=>{$("bkMsg").textContent=t};
+$("bkSave").onclick=()=>{try{const txt=JSON.stringify({app:"candle-run-tool",v:1,saved:new Date().toISOString(),data:S},null,1);const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="candle-run-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);bkMsg("Backup file created. Check your downloads.")}catch(e){bkMsg("Couldn't create a file here.")}};
+$("bkLoad").onclick=()=>$("bkFile").click();
+$("bkFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const j=JSON.parse(r.result),d=j&&j.app==="candle-run-tool"?j.data:null;if(!d||typeof d!=="object")throw 0;let nr=0,nh=0;
+  const sv=d.saved&&typeof d.saved==="object"?d.saved:{};for(const n in sv){if(n==="__proto__"||!Array.isArray(sv[n]))continue;S.saved[n]=sv[n];nr++}
+  const hs=d.hist&&typeof d.hist==="object"?d.hist:{};for(const k in hs){if(k==="__proto__"||!Array.isArray(hs[k]))continue;const cur=S.hist[k]=S.hist[k]||[];hs[k].forEach(x=>{if(x&&typeof x.total==="number"&&Array.isArray(x.splits)&&!cur.some(y=>y.date===x.date&&y.total===x.total)){cur.push(x);nh++}});if(cur.length>50)cur.splice(0,cur.length-50)}
+  save();renderRoute();renderRun();bkMsg(nr+nh?`Imported ${nr} saved route${nr==1?"":"s"} and ${nh} past run${nh==1?"":"s"}.`:"Nothing new to import. Everything in that file is already here.")}
+ catch(err){bkMsg("That file doesn't look like a backup from this site.")}};
+ r.onerror=()=>bkMsg("Couldn't read that file.");r.readAsText(f)};
+const spaceOk=e=>e.code==="Space"&&!$("run").hidden&&$("ov").hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey;
+document.addEventListener("keydown",e=>{if(!spaceOk(e))return;e.preventDefault();if(!e.repeat&&!done&&!$("mark").disabled)$("mark").click()});
+document.addEventListener("keyup",e=>{if(spaceOk(e))e.preventDefault()});
+renderLib();renderRoute();
+setInterval(()=>{if(!$("run").hidden)renderGoals()},1000);
+</script>
+</body>
+</html>
