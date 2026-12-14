@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500..700&family=Quicksand:wght@500..700&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--fh:'DM Sans','Noto Sans TC',system-ui,sans-serif;--fb:'DM Sans','Noto Sans TC',system-ui,sans-serif;--ft:Quicksand,'DM Sans','Noto Sans TC',system-ui,sans-serif;--bg:#5b7c99;--hd:#ffffff;--panel:rgba(255,255,255,.88);--ink:#1f3347;--mute:#51677d;--line:#c3d3e2;--flame:#f9e594;--flame-ink:#3b3000;--dusk:#3a6590;--good:#25794a;--bad:#b83a28;--sunk:#e3ebf3;
+:root{--cjk:'Chiron GoRound TC';--fh:'DM Sans',var(--cjk),'Noto Sans TC',system-ui,sans-serif;--fb:'DM Sans',var(--cjk),'Noto Sans TC',system-ui,sans-serif;--ft:Quicksand,'DM Sans',var(--cjk),'Noto Sans TC',system-ui,sans-serif;--bg:#5b7c99;--hd:#ffffff;--panel:rgba(255,255,255,.88);--ink:#1f3347;--mute:#51677d;--line:#c3d3e2;--flame:#f9e594;--flame-ink:#3b3000;--dusk:#3a6590;--good:#25794a;--bad:#b83a28;--sunk:#e3ebf3;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 
 
@@ -372,11 +372,12 @@ document.addEventListener("keydown",e=>{if(!capKey)return;e.preventDefault();e.s
 const spaceOk=e=>e.code===((S.key&&S.key.code)||"Space")&&!capKey&&!$("run").hidden&&$("ov").hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey;
 document.addEventListener("keydown",e=>{if(!spaceOk(e))return;e.preventDefault();if(!e.repeat&&!done&&!$("mark").disabled)$("mark").click()});
 document.addEventListener("keyup",e=>{if(spaceOk(e))e.preventDefault()});
+function applyCjk(){if(document.getElementById("cjk-font"))return;const l=document.createElement("link");l.id="cjk-font";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700&display=swap";document.head.appendChild(l)}
 function applyLang(){const zhm=curLang()==="zh";document.documentElement.lang=zhm?"zh-Hant":"en";
  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=tx(e.dataset.t)});
  document.querySelectorAll("[data-tp]").forEach(e=>{e.placeholder=tx(e.dataset.tp)});
  document.querySelectorAll("[data-ta]").forEach(e=>{e.setAttribute("aria-label",tx(e.dataset.ta))});
- document.title=tx("Candle run tool");$("langBtn").textContent=zhm?"English":"繁體中文";
+ document.title=tx("Candle run tool");if(zhm)applyCjk();$("langBtn").textContent=zhm?"English":"繁體中文";
  renderLib();renderRoute();renderRun();showKey()}
 $("langBtn").onclick=()=>{S.lang=curLang()==="zh"?"en":"zh";save();closeRun();applyLang()};
 applyLang();
