@@ -30,7 +30,23 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
 header .sub{color:var(--hd)}
 .sub{color:var(--mute);margin:2px 0 0;font-size:14px}
 .tabs{display:flex;gap:6px;background:var(--sunk);padding:4px;border-radius:999px}
-.tabs button{border:0;background:transparent;color:var(--mute);font:700 15px var(--fb);padding:8px 20px;border-radius:999px;cursor:pointer}
+.tabs button{border:0;background:transparent;color:var(--mute);font:700 15px var(--fb);padding:8px 16px;border-radius:999px;cursor:pointer}
+#subtabs{margin:-4px 0 14px}
+.tabs.sub{display:inline-flex}.tabs.sub button{font-size:14px;padding:6px 18px}
+.homebox{max-width:760px;margin:6px auto 0;color:var(--hd)}
+.startttl{font-size:24px;margin:0;color:var(--hd)}
+.startsub{color:var(--hd);margin:2px 0 14px;font-size:15px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.tools{grid-template-columns:1fr}}
+.tool{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:3px solid transparent;border-radius:22px;padding:20px;cursor:pointer;box-shadow:0 8px 28px rgba(25,60,90,.2)}
+.tool:hover,.tool:focus-visible{border-color:var(--flame)}
+.tool b{font-size:20px}
+.tn{width:30px;height:30px;border-radius:50%;background:var(--flame);color:var(--flame-ink);display:grid;place-items:center;font-weight:700}
+.td{color:var(--mute);font-size:15px;line-height:1.4}
+.tgo{margin-top:6px;align-self:flex-start;background:var(--flame);color:var(--flame-ink);font-weight:700;border-radius:999px;padding:6px 16px;font-size:14px}
+.startnote{color:var(--hd);margin:16px 0 0;font-size:13px}
+.betabox{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--sunk);border-left:4px solid var(--flame);font-size:13px;line-height:1.45}.betabox a{color:var(--dusk);font-weight:700}
+.wsep{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--sunk);font-size:13px}
 .tabs button[aria-selected=true]{background:var(--flame);color:var(--flame-ink)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--dusk);outline-offset:2px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -45,9 +61,20 @@ input,select{font:500 15px var(--fb);color:var(--ink);background:var(--sunk);bor
 details{border-top:1px solid var(--line);padding:6px 0}
 summary{cursor:pointer;font-weight:700;padding:6px 0}
 #lib summary{font-family:var(--ft);font-size:16px}
+.grip{flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:36px;margin:-4px 0 -4px -6px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.grip svg{fill:var(--mute)}
+ol.route li.dragging{position:relative;z-index:5;background:var(--panel);box-shadow:0 10px 24px rgba(20,40,60,.3);cursor:grabbing}
+ol.route li.dropbefore{box-shadow:0 -4px 0 0 var(--dusk)}ol.route li.dropafter{box-shadow:0 4px 0 0 var(--dusk)}
+ol.route.dragmode{user-select:none;-webkit-user-select:none}
+.ctip{margin-top:10px;font-size:13px;color:var(--mute);line-height:1.45}.ctip p{margin:0 0 4px}.ctip ul{margin:2px 0 6px;padding-left:18px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px}
 .chip{border:1px solid var(--line);background:var(--sunk);color:var(--ink);border-radius:999px;padding:5px 12px;font:500 14px var(--fb);cursor:pointer}
 .chip:hover{border-color:var(--flame)}
+.wsum{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--sunk);border:1px solid var(--line)}
+.wv{font-weight:700}.wsum.high .wv{color:var(--good)}.wsum.low .wv{color:var(--bad)}.wsum.mid .wv{color:#8a5a00}
+.wlist{margin:2px 0 0;padding-left:18px}.wlist li{margin:2px 0}
+.wd{margin:6px 0 0;font-size:12px;color:var(--mute)}
+.credit{margin:8px 0 0;text-align:center;font-size:12px;color:var(--hd)}.credit a{color:var(--hd);font-weight:700}
 ol.route{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
 ol.route li{display:flex;align-items:center;gap:8px;background:var(--sunk);border-radius:12px;padding:8px 10px}
 .n{width:26px;height:26px;border-radius:50%;background:var(--flame);color:var(--flame-ink);display:grid;place-items:center;font:700 13px var(--fb);flex:none}
@@ -75,6 +102,14 @@ tr.cur .sub{color:var(--flame-ink)}
 @media (pointer:coarse){.keytip{display:none}}
 @media (pointer:coarse),(max-width:760px){input,select,textarea{font-size:16px!important}}
 @media(max-width:760px){#rtitle{font-size:15px}#run .col>.panel:first-child .big{font-size:18px}#run .col>.panel:first-child .next{font-size:14px}#run .col>.panel:first-child .goal{margin:-4px 0 8px;font-size:14px}#undo,#reset,#pause{font-size:13px;padding:6px 12px}}
+.elog{border-top:0;padding:0;margin:12px auto 0;text-align:center;font-size:12px;color:var(--hd)}
+.elog summary{display:inline-block;cursor:pointer;list-style:none;opacity:.8;text-decoration:underline;text-underline-offset:3px}
+.elog summary::-webkit-details-marker{display:none}
+.elog summary:hover{opacity:1}
+.elbody{max-width:480px;margin:8px auto 0;text-align:left}
+.elog h3{font-size:12px;margin:10px 0 2px}
+.elog ul{margin:0;padding-left:18px}
+.elog li{margin:2px 0;font-size:12px;line-height:1.5}
 .devnote{display:none;font-size:13px;margin-top:2px}
 @media (pointer:coarse),(max-width:760px){.devnote{display:block}}
 #langBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:12px;font-size:12px;padding:3px 10px;z-index:6}
@@ -98,9 +133,9 @@ ol.route li{flex-wrap:wrap}
 #ov{position:fixed;inset:0;background:rgba(10,30,60,.55);display:grid;place-items:center;padding:16px;z-index:20}
 #ovc{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:18px;width:100%;max-width:920px;max-height:85vh;overflow:auto}
 #run .grid{align-items:start}
-#build .grid{align-items:start}
-#build .grid>.panel:first-child{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;max-height:calc(100vh - 24px - env(safe-area-inset-top,0px));max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px));overflow-y:auto}
-@media(max-width:760px){#build .grid>.panel:first-child{max-height:45vh;max-height:45dvh}}
+#build .grid,#wax .grid{align-items:start}
+#build .grid>.panel:first-child,#wax .grid>.panel:first-child{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;max-height:calc(100vh - 24px - env(safe-area-inset-top,0px));max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px));overflow-y:auto}
+@media(max-width:760px){#build .grid>.panel:first-child,#wax .grid>.panel:first-child{max-height:45vh;max-height:45dvh}}
 #run .col{display:grid;gap:16px;align-content:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto}
 @media(max-width:760px){#run .col{display:contents}#run .col>.panel:first-child{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;padding:12px;max-height:70vh;max-height:70dvh;overflow-y:auto}#run .col>.panel:first-child .clock{font-size:clamp(40px,12vw,56px);margin:2px 0}#run .col>.panel:first-child .big{padding:12px;margin-bottom:8px}#run .col>.panel:first-child .next{margin-bottom:8px}}
 </style>
@@ -110,13 +145,36 @@ ol.route li{flex-wrap:wrap}
 <main>
 <header>
   <div><h1 data-t="Candle run tool">Candle run tool</h1><p class="sub" data-t="Plan the route, then time every stop.">Plan the route, then time every stop.</p><p class="sub devnote" data-t="This site runs best on a laptop or PC.">This site runs best on a laptop or PC.</p></div>
-  <div class="tabs" role="tablist">
-    <button role="tab" id="tb-build" aria-selected="true" data-t="Build">Build</button>
-    <button role="tab" id="tb-run" aria-selected="false" data-t="Run">Run</button>
+  <div class="tabs" role="tablist" aria-label="Tool">
+    <button role="tab" id="m-route" aria-selected="false" data-t="Route & timer">Route &amp; timer</button>
+    <button role="tab" id="m-grey" aria-selected="false" data-t="Grey calculator [beta]">Grey calculator [beta]</button>
   </div>
 </header>
+<div id="subtabs" hidden><div class="tabs sub" role="tablist" aria-label="Route & timer">
+    <button role="tab" id="tb-build" aria-selected="false" data-t="Build">Build</button>
+    <button role="tab" id="tb-run" aria-selected="false" data-t="Run">Run</button>
+  </div></div>
 
-<section id="build">
+<section id="home">
+  <div class="homebox">
+    <h2 class="startttl" data-t="Start here">Start here</h2>
+    <p class="sub startsub" data-t="Choose a tool to begin:">Choose a tool to begin:</p>
+    <div class="tools">
+      <button class="tool" id="go-route">
+        <span class="tn">1</span><b data-t="Route & timer">Route &amp; timer</b>
+        <span class="td" data-t="Plan your route, then time every stop with the stopwatch.">Plan your route, then time every stop with the stopwatch.</span>
+        <span class="tgo" data-t="Open">Open</span>
+      </button>
+      <button class="tool" id="go-grey">
+        <span class="tn">2</span><b data-t="Grey calculator [beta]">Grey calculator [beta]</b>
+        <span class="td" data-t="Check whether your chosen locations add up to enough wax to reach grey.">Check whether your chosen locations add up to enough wax to reach grey.</span>
+        <span class="tgo" data-t="Open">Open</span>
+      </button>
+    </div>
+    <p class="sub startnote" data-t="These are two separate tools. You can switch between them any time using the buttons at the top.">These are two separate tools. You can switch between them any time using the buttons at the top.</p>
+  </div>
+</section>
+<section id="build" hidden>
   <div class="grid">
     <div class="panel">
       <h2 data-t="Locations">Locations</h2>
@@ -147,6 +205,45 @@ ol.route li{flex-wrap:wrap}
   </div>
 </section>
 
+<section id="wax" hidden>
+  <div class="grid">
+    <div class="panel">
+      <h2 data-t="Locations">Locations</h2>
+      <p class="sub" style="margin-bottom:8px" data-t="Tap a location to add its wax to the calculation.">Tap a location to add its wax to the calculation.</p>
+      <div id="wlib"></div>
+      <div class="row" style="margin-top:12px">
+        <input id="wname" placeholder="Custom location name" aria-label="Custom location name" data-tp="Custom location name" data-ta="Custom location name" style="flex:1">
+        <input id="wwax" type="number" min="0" inputmode="numeric" placeholder="Wax" aria-label="Wax" data-tp="Wax" data-ta="Wax" style="width:76px">
+        <button class="btn" id="wadd" data-t="Add">Add</button>
+      </div>
+      <div class="ctip">
+        <p data-t="Tip: you can also add challenges you do (e.g. during Grandma) here.">Tip: you can also add challenges you do (e.g. during Grandma) here.</p>
+        <p><b data-t="Guide:">Guide:</b></p>
+        <ul>
+          <li data-t="10 wax for Easy challenges">10 wax for Easy challenges</li>
+          <li data-t="45 wax for Medium challenges">45 wax for Medium challenges</li>
+          <li data-t="70-80 wax for Hard challenges">70-80 wax for Hard challenges</li>
+        </ul>
+        <p data-t="For example, if you do 8 easy challenges, you can enter the location as “challenges” and the wax as 80.">For example, if you do 8 easy challenges, you can enter the location as “challenges” and the wax as 80.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h2 data-t="Grey calculator [beta]">Grey calculator [beta]</h2>
+      <p class="betabox"><span data-t="This calculator is in beta, so some wax values or results may be off. Your feedback really helps! If a number doesn't match what you collected, or a location is missing, please tell us:">This calculator is in beta, so some wax values or results may be off. Your feedback really helps! If a number doesn't match what you collected, or a location is missing, please tell us:</span> <a href="https://forms.gle/BbGZ5Bw3u3T12x8B8" target="_blank" rel="noopener noreferrer" data-t="Send anonymous feedback">Send anonymous feedback</a></p>
+      <p class="sub wsep" data-t="This calculator is separate from Route &amp; timer. Anything you add or remove here won't change your routes or runs.">This calculator is separate from Route &amp; timer. Anything you add or remove here won't change your routes or runs.</p>
+      <p class="sub" style="margin:0 0 10px" data-t="Add the locations you plan to visit to see whether you can reach grey.">Add the locations you plan to visit to see whether you can reach grey.</p>
+      <label class="tg"><input type="checkbox" id="cakesToggle"><span><b data-t="Include daily treasure candles">Include daily treasure candles</b> <small class="sub" data-t="4 treasure candles (cakes) a day, 50 wax each">4 treasure candles (cakes) a day, 50 wax each</small></span></label>
+      <div class="row" style="margin-bottom:4px"><select id="wimpSel" style="flex:1;min-width:0" aria-label="Import a saved route"></select><button class="btn" id="wimport" data-t="Import">Import</button></div>
+      <p class="sub" id="wimpNote" style="margin:0 0 10px" aria-live="polite"></p>
+      <ol class="route" id="wroute"></ol>
+      <div id="wsum" class="wsum" hidden></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="wclear" data-t="Clear">Clear</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="run" hidden>
   <div class="grid">
     <div class="col">
@@ -171,23 +268,58 @@ ol.route li{flex-wrap:wrap}
 <div class="row" style="justify-content:center;margin-top:28px"><button class="btn" id="bkSave" data-t="Save data to file">Save data to file</button><button class="btn" id="bkLoad" data-t="Import data">Import data</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
 <p id="bkMsg" class="sub" style="text-align:center;color:var(--hd);margin:8px 0 0" aria-live="polite"></p>
 <footer style="text-align:center;margin-top:12px;font-size:14px;color:var(--hd)"><span data-t="Made by beng">Made by beng</span> &middot; Discord @kkiee &middot; <a href="https://forms.gle/BbGZ5Bw3u3T12x8B8" target="_blank" rel="noopener noreferrer" style="color:var(--hd);font-weight:700" data-t="Send anonymous feedback">Send anonymous feedback</a></footer>
+<p class="credit"><span data-t="Wax estimates benchmarked against:">Wax estimates benchmarked against:</span> <a href="https://sky-children-of-the-light.fandom.com/wiki/Sky:_Children_of_the_Light_Wiki" target="_blank" rel="noopener noreferrer">Sky: Children of the Light Wiki</a></p>
+<details class="elog">
+<summary data-t="Changelog">Changelog</summary>
+<div class="elbody">
+<h3>15/12/2026</h3>
+<ul>
+<li>Improved the mobile layout.</li>
+<li>Added a pause button to the stopwatch.</li>
+</ul>
+<h3>14/12/2026</h3>
+<ul>
+<li>Added a language toggle with a Traditional Chinese interface.</li>
+</ul>
+<h3>12/12/2026</h3>
+<ul>
+<li>Highlighted the next stop while the stopwatch is running.</li>
+<li>Added splitting with the spacebar, with a customisable key.</li>
+<li>Early arrivals now display in green instead of red.</li>
+<li>Moved the time goals panel below the stopwatch as its own section.</li>
+<li>Updated the site's fonts.</li>
+<li>Widened the run history pop-up so entries no longer wrap onto multiple lines.</li>
+</ul>
+<h3>11/12/2026</h3>
+<ul>
+<li>Renamed the site from "Candle Run Planner" to "Candle Run Tool".</li>
+<li>Added optional time goals, which can be switched on or off, for setting clock windows on stops during a run.</li>
+<li>Added the ability to save run history to a file and import it back.</li>
+</ul>
+</div>
+</details>
 </main>
 <div id="ov" hidden><div id="ovc" role="dialog" aria-modal="true" aria-labelledby="ovt"></div></div>
 
 <script>
 const REALMS={
- "Home & special areas":["Home","Cinnamoroll cafe (Bun)","Aviary Village","Alice door","Carnival","Wind paths"],
- "Trials":["Air Trial","Fire Trial","Water Trial","Earth Trial","Cave of Prophecies"],
- "Isle of Dawn":["Main area","Temple","Floating island"],
- "Daylight Prairie":["Social area","Butterfly fields","Bird's nest","Prairie cave","Prairie village","Prairie heights (8-player door)","Temple","Prairie peaks","Sanctuary islands","Geyser","Turtle"],
- "Hidden Forest":["Social area","Forest courtyard","Treehouse","Forest brook","Elevated clearing","Grandma","Forest cavern","Boneyard","Temple","Sacred pond"],
- "Valley of Triumph":["Social area","Village of dreams","Harmony hall (music sheet)","Hermit valley","Yeti race","Village theatre","Frozen lake","Lower valley track (slide race)","Citadel","Upper valley track (flying race)","Temple","Temple maze"],
- "Golden Wasteland":["Social area","Treasure reef","Outer bailey","Forgotten ark","Pearl village","Graveyard","Crab fields","Battlefield","Temple"],
- "Vault of Knowledge":["The office","Vault archive","Starlight desert","Repository of refuge","1st floor","4-player door (1st floor)","2nd floor","4-player door (2nd floor)","3rd floor","4th floor","5th floor","Summit"]
+ "Home & special areas":[["Home",23],["Cinnamoroll cafe (Bun)",50],["Aviary Village",34],["Alice door",232],["Carnival",211],["Wind paths cake",50],["Wind paths main island tunnel only",23]],
+ "Trials":[["Air Trial",200],["Fire Trial",200],["Water Trial",100],["Earth Trial",100],["Cave of Prophecies",50]],
+ "Isle of Dawn":[["All Isle cakes",109],["Main area",100],["Temple",37],["Floating island",89]],
+ "Daylight Prairie":[["Social area",10],["Butterfly fields",30],["Bird's nest",50],["Prairie caves",45],["Prairie village",58],["Prairie heights (8-player door)",99],["Temple",80],["Prairie peaks",0],["Sanctuary islands",299],["Geyser",240],["Turtle",310]],
+ "Hidden Forest":[["Social area",0],["Forest courtyard",45],["Treehouse",55],["Forest brook",227],["Elevated clearing",42],["Grandma",540],["Forest cavern",38],["Boneyard",156],["Temple",59],["Temple without large tree",25],["Sacred pond",24]],
+ "Valley of Triumph":[["Valley rest",40],["Village of dreams",100],["Harmony hall (music sheet)",100],["Hermit valley cake",67],["Yeti race",150],["Village theatre",21],["Frozen lake",49],["Lower valley track (slide race)",120],["Citadel",79],["Upper valley track (flying race)",120],["Temple",75],["Temple maze",18]],
+ "Golden Wasteland":[["Social area",0],["Treasure reef",188],["Outer bailey",64],["Forgotten ark",109],["Pearl village cake",50],["Pearl village",119],["First krill area",30],["Graveyard",88],["Crab fields",63],["Battlefield without large tree",71],["Battlefield",111],["Temple",40]],
+ "Vault of Knowledge":[["The office",41],["Vault archive",50],["Starlight desert cake",50],["Repository of refuge",31],["All Vault main areas",429],["1st floor incl. 4-player door",68],["2nd floor incl. 4-player door",106],["Lower Vault (3rd floor)",12],["Upper Vault (4th & 5th floor)",222],["Summit",64]]
 };
+const CAP=4195,LOW=3700,HIGH=4001,CAKES=200;
+const WAXMAP={};for(const r in REALMS)for(const [n,w] of REALMS[r])WAXMAP[r+"|"+n]=w;
+const LEGACY={"Daylight Prairie|Prairie cave":45,"Valley of Triumph|Social area":40,"Vault of Knowledge|Starlight desert":50,"Vault of Knowledge|3rd floor":12,"Valley of Triumph|Hermit valley":67};
+function waxOf(s){if(s.tp)return 0;if(s.realm==="Custom")return Number(s.wax)||0;const k=s.realm+"|"+s.name;if(k in WAXMAP)return WAXMAP[k];if(k in LEGACY)return LEGACY[k];return null}
 const K="skyCandleRun.v1";
 let S={route:[],name:"",saved:{},hist:{}};
 try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(!Array.isArray(S.wax))S.wax=[];
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -196,7 +328,28 @@ const ZH={
 "Locations":"地點","Tap a location to add it to your route.":"點選地點即可加入路線。","Custom location name":"自訂地點名稱","Add to route":"加入路線",
 "Your route":"你的路線","Time goals":"時間目標","Give each stop a clock window, like xx:35 to xx:45":"為每個地點設定時間區間，例如 xx:35 至 xx:45",
 "Route name":"路線名稱","Save route":"儲存路線","Add teleport home":"加入傳送回家","Clear route":"清除路線","Start timing":"開始計時",
-"Saved routes":"已儲存的路線","Edit route":"編輯路線","Start":"開始","Undo last split":"撤銷上一個分段","Reset":"重設","Pause":"暫停","Resume":"繼續","Paused":"已暫停","Split key:":"分段按鍵：",
+"Saved routes":"已儲存的路線","Edit route":"編輯路線","Start":"開始","Undo last split":"撤銷上一個分段","Reset":"重設","Grey calculator [beta]":"灰色上限計算器 [beta]",
+"This calculator is in beta, so some wax values or results may be off. Your feedback really helps! If a number doesn't match what you collected, or a location is missing, please tell us:":"此計算器仍在測試階段，部分蠟量或結果可能不準確。你的意見非常有幫助！如果某個數字與你實際收集的不符，或缺少某個地點，請告訴我們：","Factors that affect whether grey can be achieved:":"影響能否達到灰色上限的因素：",
+"Number and difficulty of any challenges done":"完成的挑戰數量與難度","How thoroughly candles in the area were lit":"該區域蠟燭點亮的徹底程度",
+"How much wax Turtle was giving on that day (can range from 159-337 wax per day)":"當天海龜給予的蠟量（每天約 159-337 蠟不等）","Start here":"從這裡開始","Choose a tool to begin:":"請選擇一個工具開始：",
+"Plan your route, then time every stop with the stopwatch.":"規劃路線，再用碼錶為每個地點計時。",
+"Check whether your chosen locations add up to enough wax to reach grey.":"檢查你選擇的地點，蠟量是否足以達到灰色上限。","Open":"開啟",
+"These are two separate tools. You can switch between them any time using the buttons at the top.":"這是兩個互相獨立的工具。你可以隨時使用上方的按鈕在兩者之間切換。","Route & timer":"路線與計時",
+"This calculator is separate from Route & timer. Anything you add or remove here won't change your routes or runs.":"此計算器與「路線與計時」互相獨立。你在這裡新增或移除的內容，不會影響你的路線或跑圖紀錄。",
+"Import a saved route":"匯入已儲存的路線","Current route (not saved)":"目前路線（未儲存）","Import":"匯入","Choose a route first.":"請先選擇一條路線。",
+"Save a route in the Build tab to import it here.":"請先在「規劃」分頁儲存路線，即可在此匯入。",
+"Imported {0} locations from “{1}”. Your previous list was replaced.":"已從「{1}」匯入 {0} 個地點，原本的清單已被取代。","Tap a location to add its wax to the calculation.":"點選地點，將其蠟量加入計算。",
+"Add the locations you plan to visit to see whether you can reach grey.":"加入你打算前往的地點，看看能否達到灰色上限。","Use my route":"使用我的路線","Clear":"清除","Add":"加入","No locations added yet.":"尚未加入任何地點。",
+"Tip: you can also add challenges you do (e.g. during Grandma) here.":"小提示：你也可以在這裡加入你完成的挑戰（例如在奶奶活動期間）。","Guide:":"參考：",
+"10 wax for Easy challenges":"簡單挑戰：10 蠟","45 wax for Medium challenges":"中等挑戰：45 蠟","70-80 wax for Hard challenges":"困難挑戰：70-80 蠟",
+"For example, if you do 8 easy challenges, you can enter the location as “challenges” and the wax as 80.":"例如：如果你完成了 8 個簡單挑戰，可以將地點填寫為「挑戰」，蠟量填寫 80。","Drag to reorder":"拖曳以重新排序","Unlikely to reach grey, add more locations":"不太可能達到灰色上限，請加入更多地點",
+"May reach grey, depending on how thoroughly candles are lit in each area":"可能達到灰色上限，取決於各區域蠟燭點亮的徹底程度",
+"Likely to reach grey":"很可能達到灰色上限",
+"Wax counts are a rough estimate. The best way to find out whether your route lets you reach grey is to run the route yourself.":"蠟量僅為粗略估算。想知道路線能否達到灰色上限，最好的方法是親自跑一遍。",
+"Include daily treasure candles":"計入每日4個大蠟，每個 50 蠟","4 treasure candles (cakes) a day, 50 wax each":"",
+"Wax estimates benchmarked against:":"蠟量估算參考來源：","no wax":"無蠟","{0} wax":"{0} 蠟","Wax":"蠟量","Route wax":"路線蠟量","≈ {0} candles":"約 {0} 根蠟燭",
+"✓ Enough wax to reach grey ({0} over)":"✓ 蠟量足以達到灰色上限（多出 {0}）","✗ Not enough to reach grey: {0} wax short":"✗ 未能達到灰色上限：還差 {0} 蠟",
+"{0} stop(s) from an older version have no wax value. Re-add them for an accurate count.":"有 {0} 個地點來自舊版本，沒有蠟量資料。請重新加入以取得準確的數字。","Changelog":"更新紀錄","Pause":"暫停","Resume":"繼續","Paused":"已暫停","Split key:":"分段按鍵：",
 "Change":"更改","Cancel":"取消","Space":"空白鍵","press a key (Esc to cancel)":"請按下按鍵（按 Esc 取消）","Splits":"分段","Stop":"地點","Split":"分段","Total":"累計",
 "vs best":"對比最佳","Goal":"目標","Past runs of this route":"此路線的過往紀錄","Save data to file":"儲存資料至檔案","Import data":"匯入資料",
 "Made by beng":"製作：beng","Send anonymous feedback":"匿名意見回饋","Close":"關閉","Untitled route":"未命名路線",
@@ -222,37 +375,85 @@ const LOCZH={
 "Isle of Dawn":"晨島","Main area":"黎明之環","Temple":"神廟","Floating island":"雲中島嶼",
 "Daylight Prairie":"雲野","Social area":"小驛","Butterfly fields":"蝴蝶原野","Bird's nest":"浮石鳥巢","Prairie cave":"雲野山洞","Prairie village":"雲野村落","Prairie heights (8-player door)":"雲野高地","Prairie peaks":"雲野峻頂","Sanctuary islands":"聖域群島","Geyser":"間歇泉","Turtle":"海龜",
 "Hidden Forest":"雨林","Forest courtyard":"雨林庭院","Treehouse":"大樹屋","Forest brook":"雨林小溪","Elevated clearing":"雨林高處","Grandma":"奶奶","Forest cavern":"地下洞穴","Boneyard":"埋骨之地","Sacred pond":"雨林盡頭",
-"Valley of Triumph":"霞谷","Village of dreams":"圓夢村","Harmony hall (music sheet)":"和聲大廳","Hermit valley":"隱士山谷","Yeti race":"山谷賽道","Village theatre":"鄉村劇院","Frozen lake":"冰封湖","Lower valley track (slide race)":"下層賽道（滑行）","Citadel":"霞谷城堡","Upper valley track (flying race)":"上層賽道（飛翔）","Temple maze":"神廟迷宮",
+"Valley of Triumph":"霞谷","Village of dreams":"圓夢村","Harmony hall (music sheet)":"和聲大廳","Hermit valley":"隱士山谷","Hermit valley cake":"隱士山谷大蠟","Yeti race":"山谷賽道","Village theatre":"鄉村劇院","Frozen lake":"冰封湖","Lower valley track (slide race)":"下層賽道（滑行）","Citadel":"霞谷城堡","Upper valley track (flying race)":"上層賽道（飛翔）","Temple maze":"神廟迷宮",
 "Golden Wasteland":"墓土","Treasure reef":"寶礁","Outer bailey":"堡壘邊陲","Forgotten ark":"失落方舟","Pearl village":"海島村落","Graveyard":"墓土墓園","Crab fields":"暗蟹沙原","Battlefield":"墓土戰場",
 "Vault of Knowledge":"禁閣","The office":"秘密區域","Vault archive":"禁閣書庫","Starlight desert":"星漠","Repository of refuge":"知識庫避難所","1st floor":"一樓","4-player door (1st floor)":"一樓四人門","2nd floor":"二樓","4-player door (2nd floor)":"二樓四人門","3rd floor":"三樓","4th floor":"四樓","5th floor":"五樓","Summit":"神廟",
-"Teleport home":"傳送回家","Custom":"自訂"
+"Teleport home":"傳送回家","Custom":"自訂",
+"Wind paths cake":"風之大道大蠟","Wind paths main island tunnel only":"風之大道（僅主島隧道）","All Isle cakes":"晨島全部大蠟","Prairie caves":"雲野山洞","Temple without large tree":"神廟（不含大樹）","Valley rest":"霞谷休息區","Pearl village cake":"海島村落大蠟","First krill area":"第一個暗龍區域","Battlefield without large tree":"墓土戰場（不含大樹）","Starlight desert cake":"星漠大蠟","All Vault main areas":"禁閣全部主要區域","1st floor incl. 4-player door":"一樓（含四人門）","2nd floor incl. 4-player door":"二樓（含四人門）","Lower Vault (3rd floor)":"下層禁閣（三樓）","Upper Vault (4th & 5th floor)":"上層禁閣（四、五樓）"
 };
 const curLang=()=>S.lang||(/^zh/i.test(navigator.language||"")?"zh":"en");
-const tx=(s,...a)=>{const b=(curLang()==="zh"&&ZH[s])||s;return b.replace(/\{(\d)\}/g,(m,i)=>a[i])};
+const tx=(s,...a)=>{const b=(curLang()==="zh"&&(s in ZH))?ZH[s]:s;return b.replace(/\{(\d)\}/g,(m,i)=>a[i])};
 const tl=n=>(curLang()==="zh"&&LOCZH[n])||n;
 const fmt=ms=>{const t=Math.max(0,ms),m=Math.floor(t/60000),s=Math.floor(t%60000/1000),c=Math.floor(t%1000/10);return m+":"+String(s).padStart(2,"0")+"."+String(c).padStart(2,"0")};
 const sfmt=ms=>(ms<0?"−":"+")+fmt(Math.abs(ms));
 
 // ---------- Build ----------
-function renderLib(){
- $("lib").innerHTML=Object.entries(REALMS).map(([r,l],i)=>`<details ${i<3?"open":""}><summary>${esc(tl(r))}</summary><div class="chips">${l.map(n=>`<button class="chip" data-r="${esc(r)}" data-n="${esc(n)}">${esc(tl(n))}</button>`).join("")}</div></details>`).join("");
-}
+function libHTML(){return Object.entries(REALMS).map(([r,l],i)=>`<details ${i<3?"open":""}><summary>${esc(tl(r))}</summary><div class="chips">${l.map(([n])=>`<button class="chip" data-r="${esc(r)}" data-n="${esc(n)}">${esc(tl(n))}</button>`).join("")}</div></details>`).join("")}
+function renderLib(){const h=libHTML();$("lib").innerHTML=h;$("wlib").innerHTML=h}
+function renderWax(){const box=$("wsum"),R=S.wax;
+ if(!R.length){box.hidden=true;box.innerHTML="";return}
+ let tot=S.cakes?CAKES:0,unk=0;R.forEach(s=>{const w=waxOf(s);if(w===null)unk++;else tot+=w});
+ const lvl=tot>=HIGH?"high":tot>=LOW?"mid":"low";
+ const msg={low:"Unlikely to reach grey, add more locations",mid:"May reach grey, depending on how thoroughly candles are lit in each area",high:"Likely to reach grey"}[lvl];
+ box.hidden=false;box.className="wsum "+lvl;
+ box.innerHTML=`<div class="wv">${tx(msg)}</div><p class="wd">${tx("Wax counts are a rough estimate. The best way to find out whether your route lets you reach grey is to run the route yourself.")}</p><p class="wd" style="margin-top:8px"><b>${tx("Factors that affect whether grey can be achieved:")}</b></p><ul class="wd wlist"><li>${tx("Number and difficulty of any challenges done")}</li><li>${tx("How thoroughly candles in the area were lit")}</li><li>${tx("How much wax Turtle was giving on that day (can range from 159-337 wax per day)")}</li></ul>${unk?`<p class="wd">${tx("{0} stop(s) from an older version have no wax value. Re-add them for an accurate count.",unk)}</p>`:""}`}
+let impMsg="";
+function fillImport(){const sel=$("wimpSel"),prev=sel.value,names=Object.keys(S.saved);
+ let h=`<option value="">${tx("Import a saved route")}</option>`;
+ if(S.route.some(s=>!s.tp))h+=`<option value="__cur">${tx("Current route (not saved)")}</option>`;
+ names.forEach((n,i)=>{h+=`<option value="s:${i}">${esc(n)}</option>`});
+ sel.innerHTML=h;if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+ const none=sel.options.length<2;$("wimport").disabled=none;
+ $("wimpNote").textContent=impMsg?tx(...impMsg):(none?tx("Save a route in the Build tab to import it here."):"")}
+const gripHTML=()=>`<span class="grip" title="${tx("Drag to reorder")}"><svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><circle cx="2" cy="3" r="1.3"/><circle cx="8" cy="3" r="1.3"/><circle cx="2" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="2" cy="13" r="1.3"/><circle cx="8" cy="13" r="1.3"/></svg></span>`;
+function renderWaxTab(){fillImport();
+ $("cakesToggle").checked=!!S.cakes;
+ $("wroute").innerHTML=S.wax.length?S.wax.map((s,i)=>`<li>${gripHTML()}<span class="n">${i+1}</span><span class="nm">${esc(tl(s.name))}<small>${esc(tl(s.realm))}${s.realm==="Custom"?" \u00b7 "+tx("{0} wax",Number(s.wax)||0):""}</small></span><button class="btn sm" data-a="up" data-i="${i}" ${i==0?"disabled":""} aria-label="${tx("Move up")}">\u2191</button><button class="btn sm" data-a="dn" data-i="${i}" ${i==S.wax.length-1?"disabled":""} aria-label="${tx("Move down")}">\u2193</button><button class="btn sm" data-a="rm" data-i="${i}" aria-label="${tx("Remove")}">\u2715</button></li>`).join(""):`<li class="empty" style="background:none">${tx("No locations added yet.")}</li>`;
+ renderWax()}
 function renderRoute(){
  const el=$("route");
- el.innerHTML=S.route.length?S.route.map((s,i)=>`<li><span class="n"${s.tp?' style="background:var(--dusk);color:#fff"':""}>${s.tp?"⌂":S.route.slice(0,i).filter(x=>!x.tp).length+1}</span><span class="nm">${esc(tl(s.name))}${s.realm?`<small>${esc(tl(s.realm))}</small>`:""}</span><button class="btn sm" data-a="up" data-i="${i}" ${i==0?"disabled":""} aria-label="${tx("Move up")}">↑</button><button class="btn sm" data-a="dn" data-i="${i}" ${i==S.route.length-1?"disabled":""} aria-label="${tx("Move down")}">↓</button><button class="btn sm" data-a="rm" data-i="${i}" aria-label="${tx("Remove")}">✕</button>${S.goalsOn&&!s.tp?`<span class="gl">${tx("Goal")} xx:<input class="gm" type="number" min="0" max="59" inputmode="numeric" data-i="${i}" data-f="from" value="${s.from??""}" placeholder="35" aria-label="${tx("Goal start minute")}"> ${tx("to")} xx:<input class="gm" type="number" min="0" max="59" inputmode="numeric" data-i="${i}" data-f="to" value="${s.to??""}" placeholder="45" aria-label="${tx("Goal end minute")}"></span>`:""}</li>`).join(""):`<li class="empty" style="background:none">${tx("No stops yet. Pick a location to begin your route.")}</li>`;
+ el.innerHTML=S.route.length?S.route.map((s,i)=>`<li><span class="grip" title="${tx("Drag to reorder")}"><svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><circle cx="2" cy="3" r="1.3"/><circle cx="8" cy="3" r="1.3"/><circle cx="2" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="2" cy="13" r="1.3"/><circle cx="8" cy="13" r="1.3"/></svg></span><span class="n"${s.tp?' style="background:var(--dusk);color:#fff"':""}>${s.tp?"⌂":S.route.slice(0,i).filter(x=>!x.tp).length+1}</span><span class="nm">${esc(tl(s.name))}${s.realm?`<small>${esc(tl(s.realm))}</small>`:""}</span><button class="btn sm" data-a="up" data-i="${i}" ${i==0?"disabled":""} aria-label="${tx("Move up")}">↑</button><button class="btn sm" data-a="dn" data-i="${i}" ${i==S.route.length-1?"disabled":""} aria-label="${tx("Move down")}">↓</button><button class="btn sm" data-a="rm" data-i="${i}" aria-label="${tx("Remove")}">✕</button>${S.goalsOn&&!s.tp?`<span class="gl">${tx("Goal")} xx:<input class="gm" type="number" min="0" max="59" inputmode="numeric" data-i="${i}" data-f="from" value="${s.from??""}" placeholder="35" aria-label="${tx("Goal start minute")}"> ${tx("to")} xx:<input class="gm" type="number" min="0" max="59" inputmode="numeric" data-i="${i}" data-f="to" value="${s.to??""}" placeholder="45" aria-label="${tx("Goal end minute")}"></span>`:""}</li>`).join(""):`<li class="empty" style="background:none">${tx("No stops yet. Pick a location to begin your route.")}</li>`;
  $("rname").value=S.name||"";
  $("goalsToggle").checked=!!S.goalsOn;
  $("torun").disabled=!S.route.some(s=>!s.tp);
  const names=Object.keys(S.saved);
  $("saved").innerHTML=names.length?names.map(n=>`<div class="row" style="padding:4px 0"><span style="flex:1">${esc(n)} <small class="sub">(${tx("{0} stops",S.saved[n].length)})</small></span><button class="btn sm" data-a="load" data-n="${esc(n)}">${tx("Load")}</button><button class="btn sm" data-a="del" data-n="${esc(n)}">${tx("Delete")}</button></div>`).join(""):`<p class="sub">${tx("Nothing saved yet.")}</p>`;
 }
+$("wlib").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.wax.push({name:b.dataset.n,realm:b.dataset.r});impMsg="";save();renderWaxTab()};
+$("wadd").onclick=()=>{const v=$("wname").value.trim();if(!v)return;S.wax.push({name:v,realm:"Custom",wax:Math.max(0,Math.floor(+$("wwax").value)||0)});$("wname").value="";$("wwax").value="";impMsg="";save();renderWaxTab()};
+$("wname").onkeydown=e=>{if(e.key==="Enter")$("wadd").click()};
+$("wroute").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,a=b.dataset.a,r=S.wax;
+ if(a==="up"&&i>0)[r[i-1],r[i]]=[r[i],r[i-1]];else if(a==="dn"&&i<r.length-1)[r[i+1],r[i]]=[r[i],r[i+1]];else if(a==="rm")r.splice(i,1);else return;
+ impMsg="";save();renderWaxTab()};
+$("wclear").onclick=()=>{S.wax=[];impMsg="";save();renderWaxTab()};
+$("wimport").onclick=()=>{const v=$("wimpSel").value;if(!v){impMsg=["Choose a route first."];renderWaxTab();return}
+ let src,label;if(v==="__cur"){src=S.route;label=S.name||tx("Untitled route")}else{const n=Object.keys(S.saved)[+v.slice(2)];src=S.saved[n];label=n}
+ if(!src)return;S.wax=src.filter(s=>!s.tp).map(s=>({name:s.name,realm:s.realm,wax:s.wax}));
+ impMsg=["Imported {0} locations from “{1}”. Your previous list was replaced.",S.wax.length,label];save();renderWaxTab()};
 $("lib").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.route.push({name:b.dataset.n,realm:b.dataset.r});save();renderRoute()};
 $("cadd").onclick=()=>{const v=$("cname").value.trim();if(!v)return;S.route.push({name:v,realm:"Custom"});$("cname").value="";save();renderRoute()};
 $("cname").onkeydown=e=>{if(e.key==="Enter")$("cadd").click()};
+function sortable(ol,arr,after){let dg=null;
+ ol.addEventListener("pointerdown",e=>{const g=e.target.closest(".grip");if(!g||(e.pointerType==="mouse"&&e.button!==0))return;const li=g.closest("li");e.preventDefault();
+  dg={li,id:e.pointerId,from:[...ol.children].indexOf(li),y0:e.pageY,idx:null};li.classList.add("dragging");ol.classList.add("dragmode");try{g.setPointerCapture(e.pointerId)}catch(_){}});
+ ol.addEventListener("pointermove",e=>{if(!dg||e.pointerId!==dg.id)return;
+  dg.li.style.transform="translateY("+(e.pageY-dg.y0)+"px)";
+  const items=[...ol.children];let idx=items.length;
+  for(let i=0;i<items.length;i++){if(items[i]===dg.li)continue;const r=items[i].getBoundingClientRect();if(e.clientY<r.top+r.height/2){idx=i;break}}
+  dg.idx=idx;items.forEach(x=>x.classList.remove("dropbefore","dropafter"));
+  if((idx>dg.from?idx-1:idx)!==dg.from){if(idx<items.length)items[idx].classList.add("dropbefore");else items[items.length-1].classList.add("dropafter")}
+  if(e.clientY<80)window.scrollBy(0,-14);else if(e.clientY>innerHeight-80)window.scrollBy(0,14)});
+ const endDrag=e=>{if(!dg||e.pointerId!==dg.id)return;const d=dg;dg=null;ol.classList.remove("dragmode");
+  if(d.idx!=null&&e.type==="pointerup"){const to=d.idx>d.from?d.idx-1:d.idx;if(to!==d.from){const a=arr(),[m]=a.splice(d.from,1);a.splice(to,0,m);impMsg="";save()}}
+  after()};
+ ol.addEventListener("pointerup",endDrag);ol.addEventListener("pointercancel",endDrag)}
+sortable($("route"),()=>S.route,()=>renderRoute());
+sortable($("wroute"),()=>S.wax,()=>renderWaxTab());
 $("route").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,a=b.dataset.a,r=S.route;
  if(a=="up")[r[i-1],r[i]]=[r[i],r[i-1]];else if(a=="dn")[r[i+1],r[i]]=[r[i],r[i+1]];else if(a=="rm")r.splice(i,1);
  save();renderRoute()};
 $("rname").oninput=e=>{S.name=e.target.value;save()};
+$("cakesToggle").onchange=e=>{S.cakes=e.target.checked;save();renderWax()};
 $("goalsToggle").onchange=e=>{S.goalsOn=e.target.checked;save();renderRoute()};
 $("route").oninput=e=>{const t=e.target;if(!t.classList.contains("gm"))return;const i=+t.dataset.i,v=t.value.trim();if(!S.route[i])return;if(v==="")delete S.route[i][t.dataset.f];else S.route[i][t.dataset.f]=Math.max(0,Math.min(59,Math.floor(+v)));save()};
 $("clear").onclick=()=>{S.route=[];save();renderRoute()};
@@ -368,14 +569,27 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeRun()});
 $("hist").onclick=e=>{const bt=e.target.closest("button");if(!bt)return;const k=key(),h=S.hist[k];if(!h)return;if(bt.dataset.v!=null){showRun(+bt.dataset.v);return}h.splice(+bt.dataset.j,1);if(!h.length)delete S.hist[k];save();renderRun()};
 
 // ---------- Tabs ----------
+let view="home",lastRoute="build";
+function showView(w){
+ $("home").hidden=w!=="home";
+ $("build").hidden=w!=="build";$("run").hidden=w!=="run";$("wax").hidden=w!=="wax";
+ $("subtabs").hidden=w==="wax"||w==="home";
+ $("m-route").setAttribute("aria-selected",w==="build"||w==="run");$("m-grey").setAttribute("aria-selected",w==="wax");
+ $("tb-build").setAttribute("aria-selected",w==="build");$("tb-run").setAttribute("aria-selected",w==="run");
+}
 function tab(w){
- const run=w==="run";
- $("build").hidden=run;$("run").hidden=!run;
- $("tb-build").setAttribute("aria-selected",!run);$("tb-run").setAttribute("aria-selected",run);
- if(run){reset()}else{wakeOff();cancelAnimationFrame(raf);running=false;paused=false;renderRoute()}
+ const from=view;
+ if(w==="run"){if(from!=="wax")reset()}
+ else if(w==="build"){if(from==="run"){wakeOff();cancelAnimationFrame(raf);running=false;paused=false}renderRoute()}
+ else renderWaxTab();
+ view=w;if(w!=="wax")lastRoute=w;showView(w)
 }
 $("tb-build").onclick=()=>tab("build");
 $("tb-run").onclick=()=>{if(S.route.length)tab("run")};
+$("m-route").onclick=()=>{if(view==="wax"||view==="home")tab(lastRoute)};
+$("go-route").onclick=()=>tab("build");
+$("go-grey").onclick=()=>tab("wax");
+$("m-grey").onclick=()=>{if(view!=="wax")tab("wax")};
 $("torun").onclick=()=>tab("run");
 $("swap").onclick=()=>tab("build");
 const bkMsg=t=>{$("bkMsg").textContent=t};
@@ -405,9 +619,9 @@ function applyLang(){const zhm=curLang()==="zh";document.documentElement.lang=zh
  document.querySelectorAll("[data-tp]").forEach(e=>{e.placeholder=tx(e.dataset.tp)});
  document.querySelectorAll("[data-ta]").forEach(e=>{e.setAttribute("aria-label",tx(e.dataset.ta))});
  document.title=tx("Candle run tool");if(zhm)applyCjk();$("langBtn").textContent=zhm?"English":"繁體中文";
- renderLib();renderRoute();renderRun();showKey()}
+ renderLib();renderRoute();renderWaxTab();renderRun();showKey()}
 $("langBtn").onclick=()=>{S.lang=curLang()==="zh"?"en":"zh";save();closeRun();applyLang()};
-applyLang();
+applyLang();showView("home");
 setInterval(()=>{if(!$("run").hidden){renderGoals();if(running&&paused)updGoal()}},1000);
 </script>
 <script data-goatcounter="https://kkieee.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
