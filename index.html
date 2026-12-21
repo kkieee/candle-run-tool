@@ -112,7 +112,7 @@ tr.cur .sub{color:var(--flame-ink)}
 .elog li{margin:2px 0;font-size:12px;line-height:1.5}
 .devnote{display:none;font-size:13px;margin-top:2px}
 @media (pointer:coarse),(max-width:760px){.devnote{display:block}}
-#langBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:12px;font-size:12px;padding:3px 10px;z-index:6}
+#langSel{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:12px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:10px;background:var(--sunk);color:var(--ink);border:1px solid var(--line);z-index:6;cursor:pointer}
 .tg{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;cursor:pointer}
 .tg input{width:20px;height:20px;margin-top:2px;padding:0;accent-color:var(--dusk)}
 ol.route li{flex-wrap:wrap}
@@ -141,7 +141,7 @@ ol.route li{flex-wrap:wrap}
 </style>
 </head>
 <body>
-<button class="btn sm" id="langBtn">繁體中文</button>
+<select id="langSel" aria-label="Language"><option value="en">English</option><option value="zh">繁體中文</option><option value="ja">日本語</option></select>
 <main>
 <header>
   <div><h1 data-t="Candle run tool">Candle run tool</h1><p class="sub" data-t="Plan the route, then time every stop.">Plan the route, then time every stop.</p><p class="sub devnote" data-t="This site runs best on a laptop or PC.">This site runs best on a laptop or PC.</p></div>
@@ -272,6 +272,10 @@ ol.route li{flex-wrap:wrap}
 <details class="elog">
 <summary data-t="Changelog">Changelog</summary>
 <div class="elbody">
+<h3>20/12/2026</h3>
+<ul>
+<li>Launched the Grey calculator (beta).</li>
+</ul>
 <h3>15/12/2026</h3>
 <ul>
 <li>Improved the mobile layout.</li>
@@ -331,7 +335,7 @@ const ZH={
 "Saved routes":"已儲存的路線","Edit route":"編輯路線","Start":"開始","Undo last split":"撤銷上一個分段","Reset":"重設","Grey calculator [beta]":"灰色上限計算器 [beta]",
 "This calculator is in beta, so some wax values or results may be off. Your feedback really helps! If a number doesn't match what you collected, or a location is missing, please tell us:":"此計算器仍在測試階段，部分蠟量或結果可能不準確。你的意見非常有幫助！如果某個數字與你實際收集的不符，或缺少某個地點，請告訴我們：","Factors that affect whether grey can be achieved:":"影響能否達到灰色上限的因素：",
 "Number and difficulty of any challenges done":"完成的挑戰數量與難度","How thoroughly candles in the area were lit":"該區域蠟燭點亮的徹底程度",
-"How much wax Turtle was giving on that day (can range from 159-337 wax per day)":"當天海龜給予的蠟量（每天約 159-337 蠟不等）","Start here":"從這裡開始","Choose a tool to begin:":"請選擇一個工具開始：",
+"How much wax Turtle was giving on that day (can range from 159-337 wax per day)":"當天海龜給予的蠟量（每天約 159-337 蠟不等）","Geyser can also affect results, as it gives 240-350 wax":"間歇泉也會影響結果，因為它給予的蠟量為 240-350","Start here":"從這裡開始","Choose a tool to begin:":"請選擇一個工具開始：",
 "Plan your route, then time every stop with the stopwatch.":"規劃路線，再用碼錶為每個地點計時。",
 "Check whether your chosen locations add up to enough wax to reach grey.":"檢查你選擇的地點，蠟量是否足以達到灰色上限。","Open":"開啟",
 "These are two separate tools. You can switch between them any time using the buttons at the top.":"這是兩個互相獨立的工具。你可以隨時使用上方的按鈕在兩者之間切換。","Route & timer":"路線與計時",
@@ -381,9 +385,241 @@ const LOCZH={
 "Teleport home":"傳送回家","Custom":"自訂",
 "Wind paths cake":"風之大道大蠟","Wind paths main island tunnel only":"風之大道（僅主島隧道）","All Isle cakes":"晨島全部大蠟","Prairie caves":"雲野山洞","Temple without large tree":"神廟（不含大樹）","Valley rest":"霞谷休息區","Pearl village cake":"海島村落大蠟","First krill area":"第一個暗龍區域","Battlefield without large tree":"墓土戰場（不含大樹）","Starlight desert cake":"星漠大蠟","All Vault main areas":"禁閣全部主要區域","1st floor incl. 4-player door":"一樓（含四人門）","2nd floor incl. 4-player door":"二樓（含四人門）","Lower Vault (3rd floor)":"下層禁閣（三樓）","Upper Vault (4th & 5th floor)":"上層禁閣（四、五樓）"
 };
-const curLang=()=>S.lang||(/^zh/i.test(navigator.language||"")?"zh":"en");
-const tx=(s,...a)=>{const b=(curLang()==="zh"&&(s in ZH))?ZH[s]:s;return b.replace(/\{(\d)\}/g,(m,i)=>a[i])};
-const tl=n=>(curLang()==="zh"&&LOCZH[n])||n;
+const curLang=()=>S.lang||(/^zh/i.test(navigator.language||"")?"zh":/^ja/i.test(navigator.language||"")?"ja":"en");
+const JA={
+"Candle run tool":"キャンドル周回ツール",
+"Plan the route, then time every stop.":"ルートを組んで、各スポットのタイムを計測しよう。",
+"This site runs best on a laptop or PC.":"このサイトはノートPC・パソコンでの利用がおすすめです。",
+"Build":"作成",
+"Run":"周回",
+"Locations":"場所",
+"Tap a location to add it to your route.":"場所をタップするとルートに追加されます。",
+"Custom location name":"カスタム場所名",
+"Add to route":"ルートに追加",
+"Your route":"あなたのルート",
+"Time goals":"タイム目標",
+"Give each stop a clock window, like xx:35 to xx:45":"各スポットに時刻の範囲を設定できます（例：xx:35〜xx:45）",
+"Route name":"ルート名",
+"Save route":"ルートを保存",
+"Add teleport home":"ホームへテレポートを追加",
+"Clear route":"ルートをクリア",
+"Start timing":"計測を開始",
+"Saved routes":"保存したルート",
+"Edit route":"ルートを編集",
+"Start":"スタート",
+"Undo last split":"直前のスプリットを取り消す",
+"Reset":"リセット",
+"Grey calculator [beta]":"灰色上限計算機 [beta]",
+"This calculator is in beta, so some wax values or results may be off. Your feedback really helps! If a number doesn't match what you collected, or a location is missing, please tell us:":"この計算機はベータ版のため、ロウの数値や結果が実際と異なる場合があります。ご意見がとても助けになります！数値が実際に集めた量と合わない場合や、場所が足りない場合は、お知らせください：",
+"Factors that affect whether grey can be achieved:":"灰色の上限に届くかどうかに影響する要素：",
+"Number and difficulty of any challenges done":"達成したチャレンジの数と難易度",
+"How thoroughly candles in the area were lit":"そのエリアのキャンドルをどれだけ丁寧に灯したか",
+"How much wax Turtle was giving on that day (can range from 159-337 wax per day)":"その日にカメがくれたロウの量（1日あたり159〜337ロウの幅があります）",
+"Geyser can also affect results, as it gives 240-350 wax":"間欠泉も結果に影響します（240〜350ロウをもらえます）",
+"Start here":"ここから始める",
+"Choose a tool to begin:":"ツールを選んで始めましょう：",
+"Plan your route, then time every stop with the stopwatch.":"ルートを組んで、ストップウォッチで各スポットを計測します。",
+"Check whether your chosen locations add up to enough wax to reach grey.":"選んだ場所のロウの合計が、灰色の上限に届くかを確認します。",
+"Open":"開く",
+"These are two separate tools. You can switch between them any time using the buttons at the top.":"この2つは別々のツールです。上のボタンでいつでも切り替えられます。",
+"Route & timer":"ルート＆タイマー",
+"This calculator is separate from Route & timer. Anything you add or remove here won't change your routes or runs.":"この計算機はルート＆タイマーとは別です。ここで追加・削除しても、ルートや周回の記録は変わりません。",
+"Import a saved route":"保存したルートを読み込む",
+"Current route (not saved)":"現在のルート（未保存）",
+"Import":"読み込む",
+"Choose a route first.":"先にルートを選んでください。",
+"Save a route in the Build tab to import it here.":"「作成」タブでルートを保存すると、ここで読み込めます。",
+"Imported {0} locations from “{1}”. Your previous list was replaced.":"「{1}」から{0}か所を読み込みました。以前のリストは置き換えられました。",
+"Tap a location to add its wax to the calculation.":"場所をタップすると、そのロウが計算に加わります。",
+"Add the locations you plan to visit to see whether you can reach grey.":"行く予定の場所を追加して、灰色の上限に届くか確認しましょう。",
+"Use my route":"自分のルートを使う",
+"Clear":"クリア",
+"Add":"追加",
+"No locations added yet.":"まだ場所が追加されていません。",
+"Tip: you can also add challenges you do (e.g. during Grandma) here.":"ヒント：おばあちゃんの時間などで挑戦するチャレンジも、ここに追加できます。",
+"Guide:":"目安：",
+"10 wax for Easy challenges":"かんたんなチャレンジ：10ロウ",
+"45 wax for Medium challenges":"ふつうのチャレンジ：45ロウ",
+"70-80 wax for Hard challenges":"むずかしいチャレンジ：70〜80ロウ",
+"For example, if you do 8 easy challenges, you can enter the location as “challenges” and the wax as 80.":"例：かんたんなチャレンジを8個こなした場合は、場所を「チャレンジ」、ロウを80と入力します。",
+"Drag to reorder":"ドラッグして並べ替え",
+"Unlikely to reach grey, add more locations":"灰色の上限に届く可能性は低いです。場所を追加しましょう",
+"May reach grey, depending on how thoroughly candles are lit in each area":"灰色の上限に届く可能性があります（各エリアでキャンドルをどれだけ灯せるかによります）",
+"Likely to reach grey":"灰色の上限に届く可能性が高いです",
+"Wax counts are a rough estimate. The best way to find out whether your route lets you reach grey is to run the route yourself.":"ロウの数はあくまで目安です。このルートで灰色の上限に届くか確かめる一番の方法は、実際にルートを回ってみることです。",
+"Include daily treasure candles":"毎日の大ロウ4個（各50ロウ）を含める",
+"4 treasure candles (cakes) a day, 50 wax each":"",
+"Wax estimates benchmarked against:":"ロウの数の参考元：",
+"no wax":"ロウなし",
+"{0} wax":"{0}ロウ",
+"Wax":"ロウ",
+"Route wax":"ルートのロウ",
+"≈ {0} candles":"約{0}本分",
+"✓ Enough wax to reach grey ({0} over)":"✓ 灰色の上限に届くロウ量です（{0}多い）",
+"✗ Not enough to reach grey: {0} wax short":"✗ 灰色の上限に届きません：あと{0}ロウ",
+"{0} stop(s) from an older version have no wax value. Re-add them for an accurate count.":"旧バージョンの{0}か所にはロウの数値がありません。正確に数えるには追加し直してください。",
+"Changelog":"更新履歴",
+"Pause":"一時停止",
+"Resume":"再開",
+"Paused":"一時停止中",
+"Split key:":"スプリットキー：",
+"Change":"変更",
+"Cancel":"キャンセル",
+"Space":"スペース",
+"press a key (Esc to cancel)":"キーを押してください（Escでキャンセル）",
+"Splits":"スプリット",
+"Stop":"スポット",
+"Split":"スプリット",
+"Total":"合計",
+"vs best":"ベスト比",
+"Goal":"目標",
+"Past runs of this route":"このルートの過去の記録",
+"Save data to file":"データをファイルに保存",
+"Import data":"データを読み込む",
+"Made by beng":"制作：beng",
+"Send anonymous feedback":"匿名でフィードバックを送る",
+"Close":"閉じる",
+"Untitled route":"名称未設定のルート",
+"Move up":"上へ移動",
+"Move down":"下へ移動",
+"Remove":"削除",
+"to":"〜",
+"Goal start minute":"目標の開始分",
+"Goal end minute":"目標の終了分",
+"No stops yet. Pick a location to begin your route.":"まだスポットがありません。場所を選んでルートを作り始めましょう。",
+"{0} stops":"{0}か所",
+"Load":"読み込み",
+"Delete":"削除",
+"Nothing saved yet.":"まだ保存されたルートはありません。",
+"Goal {0} · open now, {1} left":"目標 {0} · 受付中、残り{1}",
+"Goal {0} · missed, closed {1} ago":"目標 {0} · 逃しました（{1}前に終了）",
+"Goal {0} · opens in {1}":"目標 {0} · {1}後に開始",
+"No goal windows set yet. Tap Edit route, then type a start and end minute under any stop.":"目標の時間帯がまだ設定されていません。「ルートを編集」をタップし、各スポットの下に開始分と終了分を入力してください。",
+"✓ hit at xx:{0}":"✓ xx:{0}に達成",
+"✓ early, reached xx:{0}":"✓ 早く到着（xx:{0}）",
+"late, reached xx:{0}":"遅れて到着（xx:{0}）",
+"open now · {0} left":"受付中 · 残り{0}",
+"missed · closed {0} ago":"逃しました · {0}前に終了",
+"opens in {0}":"{0}後に開始",
+"early":"早め",
+"late":"遅れ",
+"Teleport home":"ホームへテレポート",
+"Reset this run?":"この周回をリセットしますか？",
+"Your finished run is already saved in past runs. Resetting only clears the screen so you can start again.":"完了した記録は過去の記録にすでに保存されています。リセットは画面をクリアして最初からやり直すだけです。",
+"This stops the timer and clears your splits. A run that isn't finished isn't saved.":"タイマーが止まり、スプリットが消去されます。未完了の周回は保存されません。",
+"Go back":"戻る",
+"Confirm reset":"リセットする",
+"Finished in":"完走タイム",
+"Teleport home, then go to":"ホームへテレポート後、次は：",
+"Next stop:":"次のスポット：",
+"best {0}":"ベスト {0}",
+"Reset run":"周回をリセット",
+"Reached {0}":"{0}に到着",
+"Delete this run":"この記録を削除",
+"Finish a run and it will show up here.":"周回を完了すると、ここに記録が表示されます。",
+"best run":"ベスト記録",
+"{0} vs best":"ベスト比 {0}",
+"{0}/{1} goals hit":"目標達成 {0}/{1}",
+"Time reached":"到着時刻",
+"No time goals were recorded for this run.":"この周回にはタイム目標の記録がありません。",
+"Backup file created. Check your downloads.":"バックアップファイルを作成しました。ダウンロードをご確認ください。",
+"Couldn't create a file here.":"ここではファイルを作成できませんでした。",
+"Imported {0} saved route{1} and {2} past run{3}.":"保存ルート{0}件と過去の記録{2}件を読み込みました。",
+"Nothing new to import. Everything in that file is already here.":"読み込む新しいデータはありません。ファイル内のデータはすべて登録済みです。",
+"That file doesn't look like a backup from this site.":"このファイルは、このサイトのバックアップではないようです。",
+"Couldn't read that file.":"ファイルを読み込めませんでした。"
+};
+const LOCJA={
+"Home & special areas":"ホームと特別エリア",
+"Trials":"試練",
+"Isle of Dawn":"孤島",
+"Daylight Prairie":"草原",
+"Hidden Forest":"雨林",
+"Valley of Triumph":"峡谷",
+"Golden Wasteland":"捨てられた地",
+"Vault of Knowledge":"書庫",
+"Custom":"カスタム",
+"Teleport home":"ホームへテレポート",
+"Home":"ホーム",
+"Cinnamoroll cafe (Bun)":"シナモロールカフェ",
+"Aviary Village":"花鳥郷",
+"Alice door":"アリスのドア",
+"Carnival":"さすらいカーニバル",
+"Wind paths cake":"風の街道（大ロウ）",
+"Wind paths main island tunnel only":"風の街道（メイン島のトンネルのみ）",
+"Wind paths":"風の街道",
+"Air Trial":"風の試練",
+"Fire Trial":"火の試練",
+"Water Trial":"水の試練",
+"Earth Trial":"地の試練",
+"Cave of Prophecies":"預言者の石窟",
+"All Isle cakes":"孤島の大ロウすべて",
+"Main area":"メインエリア",
+"Temple":"神殿",
+"Floating island":"浮遊島",
+"Social area":"交流広場",
+"Butterfly fields":"蝶々の住処",
+"Bird's nest":"鳥の塔",
+"Prairie caves":"草原の洞窟",
+"Prairie cave":"草原の洞窟",
+"Prairie village":"草原の村",
+"Prairie heights (8-player door)":"8人エレベータ",
+"Prairie peaks":"草原連峰",
+"Sanctuary islands":"楽園の島々",
+"Geyser":"間欠泉",
+"Turtle":"ウミガメ",
+"Forest courtyard":"開拓地",
+"Treehouse":"ツリーハウス",
+"Forest brook":"小川",
+"Elevated clearing":"雨が途切れる地",
+"Grandma":"おばあちゃん",
+"Forest cavern":"雨林の地下洞",
+"Boneyard":"墓場",
+"Temple without large tree":"神殿（大きな木を除く）",
+"Sacred pond":"雨林の端",
+"Valley rest":"峡谷の休憩所",
+"Village of dreams":"夢見の町",
+"Harmony hall (music sheet)":"奏の音楽堂（楽譜）",
+"Hermit valley":"隠者の峠",
+"Hermit valley cake":"隠者の峠（大ロウ）",
+"Yeti race":"イエティレース",
+"Village theatre":"夢見の劇場",
+"Frozen lake":"アイスリンク",
+"Lower valley track (slide race)":"下層コース（スライド）",
+"Upper valley track (flying race)":"上層コース（飛行）",
+"Citadel":"城塞都市",
+"Temple maze":"神殿の迷路",
+"Treasure reef":"秘宝の環礁",
+"Outer bailey":"外郭",
+"Forgotten ark":"忘れられた方舟",
+"Pearl village":"真珠の村",
+"Pearl village cake":"真珠の村（大ロウ）",
+"First krill area":"暗黒竜1匹エリア",
+"Graveyard":"墓所",
+"Crab fields":"蟹の沼地",
+"Battlefield":"戦場",
+"Battlefield without large tree":"戦場（大きな木を除く）",
+"The office":"秘密のエリア",
+"Vault archive":"書庫のアーカイブ",
+"Starlight desert":"星月夜の砂漠",
+"Starlight desert cake":"星月夜の砂漠（大ロウ）",
+"Repository of refuge":"君憶う保存庫",
+"All Vault main areas":"書庫の主要エリアすべて",
+"1st floor incl. 4-player door":"1階（4人用ドア含む）",
+"2nd floor incl. 4-player door":"2階（4人用ドア含む）",
+"Lower Vault (3rd floor)":"書庫下層（3階）",
+"Upper Vault (4th & 5th floor)":"書庫上層（4・5階）",
+"Summit":"書庫の最上部",
+"1st floor":"1階",
+"2nd floor":"2階",
+"3rd floor":"3階",
+"4th floor":"4階",
+"5th floor":"5階",
+"4-player door (1st floor)":"1階の4人用ドア",
+"4-player door (2nd floor)":"2階の4人用ドア"
+};
+const tx=(s,...a)=>{const D=curLang()==="zh"?ZH:curLang()==="ja"?JA:null;const b=(D&&(s in D))?D[s]:s;return b.replace(/\{(\d)\}/g,(m,i)=>a[i])};
+const tl=n=>{const c=curLang();return (c==="zh"&&LOCZH[n])||(c==="ja"&&LOCJA[n])||n};
 const fmt=ms=>{const t=Math.max(0,ms),m=Math.floor(t/60000),s=Math.floor(t%60000/1000),c=Math.floor(t%1000/10);return m+":"+String(s).padStart(2,"0")+"."+String(c).padStart(2,"0")};
 const sfmt=ms=>(ms<0?"−":"+")+fmt(Math.abs(ms));
 
@@ -396,7 +632,7 @@ function renderWax(){const box=$("wsum"),R=S.wax;
  const lvl=tot>=HIGH?"high":tot>=LOW?"mid":"low";
  const msg={low:"Unlikely to reach grey, add more locations",mid:"May reach grey, depending on how thoroughly candles are lit in each area",high:"Likely to reach grey"}[lvl];
  box.hidden=false;box.className="wsum "+lvl;
- box.innerHTML=`<div class="wv">${tx(msg)}</div><p class="wd">${tx("Wax counts are a rough estimate. The best way to find out whether your route lets you reach grey is to run the route yourself.")}</p><p class="wd" style="margin-top:8px"><b>${tx("Factors that affect whether grey can be achieved:")}</b></p><ul class="wd wlist"><li>${tx("Number and difficulty of any challenges done")}</li><li>${tx("How thoroughly candles in the area were lit")}</li><li>${tx("How much wax Turtle was giving on that day (can range from 159-337 wax per day)")}</li></ul>${unk?`<p class="wd">${tx("{0} stop(s) from an older version have no wax value. Re-add them for an accurate count.",unk)}</p>`:""}`}
+ box.innerHTML=`<div class="wv">${tx(msg)}</div><p class="wd">${tx("Wax counts are a rough estimate. The best way to find out whether your route lets you reach grey is to run the route yourself.")}</p><p class="wd" style="margin-top:8px"><b>${tx("Factors that affect whether grey can be achieved:")}</b></p><ul class="wd wlist"><li>${tx("Number and difficulty of any challenges done")}</li><li>${tx("How thoroughly candles in the area were lit")}</li><li>${tx("How much wax Turtle was giving on that day (can range from 159-337 wax per day)")}</li><li>${tx("Geyser can also affect results, as it gives 240-350 wax")}</li></ul>${unk?`<p class="wd">${tx("{0} stop(s) from an older version have no wax value. Re-add them for an accurate count.",unk)}</p>`:""}`}
 let impMsg="";
 function fillImport(){const sel=$("wimpSel"),prev=sel.value,names=Object.keys(S.saved);
  let h=`<option value="">${tx("Import a saved route")}</option>`;
@@ -613,14 +849,18 @@ document.addEventListener("keydown",e=>{if(!capKey)return;e.preventDefault();e.s
 const spaceOk=e=>e.code===((S.key&&S.key.code)||"Space")&&!capKey&&!$("run").hidden&&$("ov").hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey;
 document.addEventListener("keydown",e=>{if(!spaceOk(e))return;e.preventDefault();if(!e.repeat&&!done&&!$("mark").disabled)$("mark").click()});
 document.addEventListener("keyup",e=>{if(spaceOk(e))e.preventDefault()});
-function applyCjk(){if(document.getElementById("cjk-font"))return;const l=document.createElement("link");l.id="cjk-font";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700&display=swap";document.head.appendChild(l)}
-function applyLang(){const zhm=curLang()==="zh";document.documentElement.lang=zhm?"zh-Hant":"en";
+function applyCjk(L){const id="cjk-"+L;
+ if(!document.getElementById(id)){const l=document.createElement("link");l.id=id;l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+(L==="ja"?"Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@500;700":"Chiron+GoRound+TC:wght@500;700")+"&display=swap";document.head.appendChild(l)}
+ document.documentElement.style.setProperty("--cjk",L==="ja"?"'Zen Maru Gothic','Noto Sans JP'":"'Chiron GoRound TC'")}
+function applyLang(){const L=curLang();document.documentElement.lang=L==="zh"?"zh-Hant":L==="ja"?"ja":"en";
  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=tx(e.dataset.t)});
  document.querySelectorAll("[data-tp]").forEach(e=>{e.placeholder=tx(e.dataset.tp)});
  document.querySelectorAll("[data-ta]").forEach(e=>{e.setAttribute("aria-label",tx(e.dataset.ta))});
- document.title=tx("Candle run tool");if(zhm)applyCjk();$("langBtn").textContent=zhm?"English":"繁體中文";
+ document.title=tx("Candle run tool");
+ if(L==="en")document.documentElement.style.removeProperty("--cjk");else applyCjk(L);
+ $("langSel").value=L;
  renderLib();renderRoute();renderWaxTab();renderRun();showKey()}
-$("langBtn").onclick=()=>{S.lang=curLang()==="zh"?"en":"zh";save();closeRun();applyLang()};
+$("langSel").onchange=e=>{S.lang=e.target.value;save();closeRun();applyLang()};
 applyLang();showView("home");
 setInterval(()=>{if(!$("run").hidden){renderGoals();if(running&&paused)updGoal()}},1000);
 </script>
