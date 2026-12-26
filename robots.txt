@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kkieee.github.io/candle-run-tool/sitemap.xml
